@@ -1,0 +1,39 @@
+{
+  "properties": [
+    {
+      "id": "prestige",
+      "name": "Prestige by Alnoor",
+      "whatsapp": "923488343425",
+      "rooms": [
+        { "id": "deluxe", "name": "Deluxe Room", "base_price": 25000, "max_guests": 2 },
+        { "id": "suite", "name": "Executive Suite", "base_price": 45000, "max_guests": 3 },
+        { "id": "family", "name": "Family Room", "base_price": 35000, "max_guests": 4 }
+      ]
+    },
+    {
+      "id": "starlet",
+      "name": "Alnoor Starlet Hotel",
+      "whatsapp": "923488343425",
+      "rooms": [
+        { "id": "standard", "name": "Standard Room", "base_price": 12000, "max_guests": 2 },
+        { "id": "deluxe", "name": "Deluxe Room", "base_price": 18000, "max_guests": 2 }
+      ]
+    },
+    {
+      "id": "lodges",
+      "name": "Alnoor Lodges",
+      "whatsapp": "923488343425",
+      "rooms": [
+        { "id": "twin", "name": "Twin Lodge Room", "base_price": 15000, "max_guests": 2 },
+        { "id": "cottage", "name": "Private Cottage", "base_price": 28000, "max_guests": 4 }
+      ]
+    }
+  ],
+  "seasons": {
+    "peak": { "months": [6, 7, 8], "multiplier": 1.4 },
+    "high": { "months": [4, 5, 9, 10], "multiplier": 1.15 },
+    "off": { "months": [1, 2, 3, 11, 12], "multiplier": 0.85 }
+  },
+  "extra_guest_charge": 3000,
+  "min_nights": 1
+}

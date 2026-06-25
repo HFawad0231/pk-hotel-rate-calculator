@@ -1,0 +1,64 @@
+<div class="card">
+  <h1>Alnoor Escapes</h1>
+  <p class="subtitle">Instant Room Rate Calculator</p>
+
+  <form action="/calculate" method="post" id="rate-form">
+    <label for="property_id">Property</label>
+    <select name="property_id" id="property_id" required>
+      <option value="" disabled selected>Choose a property</option>
+      <% @properties.each do |property| %>
+        <option value="<%= property['id'] %>"><%= property['name'] %></option>
+      <% end %>
+    </select>
+
+    <label for="room_id">Room Type</label>
+    <select name="room_id" id="room_id" required disabled>
+      <option value="" disabled selected>Select a property first</option>
+    </select>
+
+    <label for="checkin">Check-in</label>
+    <input type="date" name="checkin" id="checkin" required>
+
+    <label for="checkout">Check-out</label>
+    <input type="date" name="checkout" id="checkout" required>
+
+    <label for="guests">Guests</label>
+    <input type="number" name="guests" id="guests" min="1" max="6" value="2" required>
+
+    <button type="submit" class="btn-gold">Calculate Rate</button>
+  </form>
+</div>
+
+<script>
+  const rooms = <%= @properties.to_h { |p| [p['id'], p['rooms']] }.to_json %>;
+
+  const propertySelect = document.getElementById('property_id');
+  const roomSelect = document.getElementById('room_id');
+  const checkin = document.getElementById('checkin');
+  const checkout = document.getElementById('checkout');
+
+  const today = new Date().toISOString().split('T')[0];
+  checkin.min = today;
+
+  propertySelect.addEventListener('change', () => {
+    const propertyRooms = rooms[propertySelect.value] || [];
+    roomSelect.innerHTML = '';
+    roomSelect.disabled = propertyRooms.length === 0;
+
+    propertyRooms.forEach((room) => {
+      const option = document.createElement('option');
+      option.value = room.id;
+      option.textContent = `${room.name} — PKR ${room.base_price.toLocaleString()}/night (max ${room.max_guests} guests)`;
+      roomSelect.appendChild(option);
+    });
+  });
+
+  checkin.addEventListener('change', () => {
+    const minCheckout = new Date(checkin.value);
+    minCheckout.setDate(minCheckout.getDate() + 1);
+    checkout.min = minCheckout.toISOString().split('T')[0];
+    if (checkout.value && checkout.value <= checkin.value) {
+      checkout.value = checkout.min;
+    }
+  });
+</script>

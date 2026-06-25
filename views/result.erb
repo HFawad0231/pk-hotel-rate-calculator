@@ -1,0 +1,48 @@
+<div class="card">
+  <h1><%= @property['name'] %></h1>
+  <p class="subtitle"><%= @room['name'] %></p>
+
+  <div class="quote-details">
+    <div class="row">
+      <span>Check-in</span>
+      <span><%= @checkin.strftime('%d %b %Y') %></span>
+    </div>
+    <div class="row">
+      <span>Check-out</span>
+      <span><%= @checkout.strftime('%d %b %Y') %></span>
+    </div>
+    <div class="row">
+      <span>Nights</span>
+      <span><%= @nights %></span>
+    </div>
+    <div class="row">
+      <span>Guests</span>
+      <span><%= @guests %></span>
+    </div>
+    <div class="row">
+      <span>Season</span>
+      <span class="season-badge"><%= @season_label %></span>
+    </div>
+  </div>
+
+  <div class="rate-breakdown">
+    <div class="row">
+      <span>Base rate</span>
+      <span>PKR <%= format_pkr(@base) %></span>
+    </div>
+    <div class="row">
+      <span>Extra guest charge</span>
+      <span>PKR <%= format_pkr(@extra) %></span>
+    </div>
+    <div class="row total">
+      <span>Total</span>
+      <span>PKR <%= format_pkr(@total) %></span>
+    </div>
+  </div>
+
+  <a class="btn-whatsapp" href="<%= @whatsapp_url %>" target="_blank" rel="noopener">
+    Book via WhatsApp — PKR <%= format_pkr(@total) %>
+  </a>
+
+  <a class="recalculate" href="/">&larr; Recalculate</a>
+</div>

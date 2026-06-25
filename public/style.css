@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0a0a0a;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(201, 168, 76, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(201, 168, 76, 0.06), transparent 40%);
+  color: #f1f1f1;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.page {
+  width: 100%;
+  max-width: 480px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 16px;
+  padding: 32px 28px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin: 0 0 4px;
+  color: #f1f1f1;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: #c9a84c;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 16px 0 6px;
+  color: #cfcfcf;
+}
+
+form select,
+form input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  background: rgba(0, 0, 0, 0.4);
+  color: #f1f1f1;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+}
+
+form select:focus,
+form input:focus {
+  outline: none;
+  border-color: #c9a84c;
+}
+
+form select:disabled {
+  opacity: 0.5;
+}
+
+.btn-gold {
+  margin-top: 24px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e0bf6b, #c9a84c);
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(201, 168, 76, 0.3);
+}
+
+.quote-details,
+.rate-breakdown {
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #d8d8d8;
+}
+
+.row.total {
+  font-size: 18px;
+  font-weight: 600;
+  color: #c9a84c;
+  border-top: 1px solid rgba(201, 168, 76, 0.25);
+  margin-top: 6px;
+  padding-top: 12px;
+}
+
+.season-badge {
+  background: rgba(201, 168, 76, 0.15);
+  color: #c9a84c;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-whatsapp {
+  display: block;
+  margin-top: 24px;
+  width: 100%;
+  text-align: center;
+  padding: 16px;
+  border-radius: 8px;
+  background: #25d366;
+  color: #06210f;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+}
+
+.recalculate {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  color: #999;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.recalculate:hover {
+  color: #c9a84c;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 20px;
+  }
+}
